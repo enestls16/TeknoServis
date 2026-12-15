@@ -1,0 +1,110 @@
+﻿@model TeknoServis.Application.DTOs.ServiceRequestDto
+
+@{
+    ViewData["Title"] = "Servis Talebini Düzenle";
+}
+
+<div class="container mt-4">
+
+    <h2>Servis Talebini Düzenle</h2>
+
+    <form asp-action="Edit" method="post">
+
+        @Html.AntiForgeryToken()
+
+        <input type="hidden" asp-for="Id" />
+
+       
+        <div class="mb-3">
+            <label class="form-label">Müşteri</label>
+            <select asp-for="CustomerId"
+                    asp-items="ViewBag.Customers"
+                    class="form-select"
+                    id="CustomerId">
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Cihaz</label>
+            <select asp-for="DeviceId"
+                    asp-items="ViewBag.Devices"
+                    class="form-select"
+                    id="DeviceId">
+            </select>
+        </div>
+
+
+        <div class="mb-3">
+            <label class="form-label">Arıza Açıklaması</label>
+            <textarea asp-for="Description"
+                      class="form-control"
+                      rows="4"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Toplam Ücret</label>
+            <input asp-for="TotalPrice"
+                   type="number"
+                   step="0.01"
+                   min="0"
+                   class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Servis Durumu</label>
+            <select asp-for="Status"
+                    asp-items="ViewBag.Statuses"
+                    class="form-select">
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Değişiklikleri Kaydet
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Geri Dön
+        </a>
+
+    </form>
+
+</div>
+
+                   
+@section Scripts {
+    <script>
+        document.getElementById("CustomerId").addEventListener("change", function () {
+
+            const customerId = this.value;
+            const deviceSelect = document.getElementById("DeviceId");
+
+            deviceSelect.innerHTML = '<option value="">Yükleniyor...</option>';
+
+            if (!customerId) {
+                deviceSelect.innerHTML = '<option value="">Önce Müşteri Seçiniz</option>';
+                return;
+            }
+
+            fetch('@Url.Action("GetDevicesByCustomer", "ServiceRequest")?customerId=' + customerId)
+                .then(response => response.json())
+                .then(devices => {
+                    deviceSelect.innerHTML = '<option value="">Cihaz Seçiniz</option>';
+
+                    devices.forEach(device => {
+                        const option = document.createElement("option");
+                        option.value = device.id;
+                        option.textContent = device.brand + " " + device.model;
+                        deviceSelect.appendChild(option);
+                    });
+
+                    if (devices.length === 0) {
+                        deviceSelect.innerHTML = '<option value="">Cihaz bulunamadı</option>';
+                    }
+                })
+                .catch(error => {
+                    console.error(error);
+                    deviceSelect.innerHTML = '<option value="">Cihazlar yüklenemedi</option>';
+                });
+        });
+    </script>
+}

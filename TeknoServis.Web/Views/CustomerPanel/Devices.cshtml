@@ -1,0 +1,44 @@
+﻿@model List<TeknoServis.Domain.Entities.Device>
+
+@{
+    ViewData["Title"] = "Cihazlarım";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Cihazlarım</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz hesabınıza kayıtlı bir cihaz bulunmuyor.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var device in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-3">
+                    <div class="card shadow-sm h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">
+                                @device.Brand @device.Model
+                            </h5>
+
+                            <p class="card-text">
+                                <strong>Seri Numarası:</strong>
+                                @device.SerialNumber
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+
+    <a asp-controller="CustomerPanel"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Panele Dön
+    </a>
+</div>

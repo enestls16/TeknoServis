@@ -1,0 +1,74 @@
+﻿@model List<TeknoServis.Domain.Entities.Device>
+
+@{
+    ViewData["Title"] = "Yeni Servis Talebi";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Yeni Servis Talebi Oluştur</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-warning">
+            Henüz hesabınıza kayıtlı bir cihaz bulunmuyor.
+            Servis talebi oluşturabilmek için önce cihazınızın
+            sisteme eklenmesi gerekiyor.
+        </div>
+    }
+    else
+    {
+        <div class="card shadow-sm border-0 p-4">
+
+            <form asp-controller="CustomerPanel"
+                  asp-action="CreateServiceRequest"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Cihazınızı Seçin
+                    </label>
+
+                    <select name="deviceId" class="form-select" required>
+                        <option value="">Cihaz seçiniz</option>
+
+                        @foreach (var device in Model)
+                        {
+                            <option value="@device.Id">
+                                @device.Brand @device.Model
+                                - @device.SerialNumber
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">
+                        Arıza Açıklaması
+                    </label>
+
+                    <textarea name="description"
+                              class="form-control"
+                              rows="5"
+                              placeholder="Cihazınızda yaşadığınız sorunu açıklayın..."
+                              required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Servis Talebi Oluştur
+                </button>
+
+            </form>
+
+        </div>
+    }
+
+    <a asp-controller="CustomerPanel"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Panele Dön
+    </a>
+
+</div>

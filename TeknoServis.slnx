@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="TeknoServis.Application/TeknoServis.Application.csproj" />
+  <Project Path="TeknoServis.Domain/TeknoServis.Domain.csproj" />
+  <Project Path="TeknoServis.Infrastructure/TeknoServis.Infrastructure.csproj" />
+  <Project Path="TeknoServis.Web/TeknoServis.Web.csproj" />
+</Solution>

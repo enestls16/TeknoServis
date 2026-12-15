@@ -1,0 +1,44 @@
+﻿@model TeknoServis.Application.DTOs.CustomerDto
+
+@{
+    ViewData["Title"] = "Yeni Müşteri";
+}
+
+<h2>Yeni Müşteri Ekle</h2>
+
+<form asp-controller="Customer" asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="FirstName" class="form-label">Ad</label>
+        <input asp-for="FirstName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="LastName" class="form-label">Soyad</label>
+        <input asp-for="LastName" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="PhoneNumber" class="form-label">Telefon</label>
+        <input asp-for="PhoneNumber" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Email" class="form-label">E-posta</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Address" class="form-label">Adres</label>
+        <textarea asp-for="Address" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Müşteriyi Kaydet
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Geri Dön
+    </a>
+
+</form>

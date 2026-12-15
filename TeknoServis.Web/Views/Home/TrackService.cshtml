@@ -1,0 +1,282 @@
+﻿@{
+    ViewData["Title"] = "Servis Takip";
+    var service = ViewBag.ServiceRequest;
+}
+
+<style>
+    .tracking-result-page {
+        background: #f1f5f9;
+        min-height: 75vh;
+        padding: 60px 0;
+    }
+
+    .result-card {
+        max-width: 750px;
+        margin: auto;
+        background: #ffffff;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+    }
+
+    .result-header {
+        background: linear-gradient(135deg, #102a43, #2563eb);
+        color: white;
+        padding: 35px;
+        text-align: center;
+    }
+
+        .result-header .result-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .result-header h2 {
+            font-weight: 700;
+        }
+
+    .result-body {
+        padding: 35px;
+    }
+
+    .result-item {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 18px;
+        height: 100%;
+    }
+
+    .result-label {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 7px;
+    }
+
+    .result-value {
+        color: #102a43;
+        font-size: 16px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+
+    .result-status {
+        margin-top: 25px;
+        padding: 20px;
+        background: #eff6ff;
+        border-radius: 12px;
+    }
+
+    @@media (max-width: 576px) {
+        .result-header,
+        .result-body {
+            padding: 25px 20px;
+        }
+    }
+
+    
+    .history-section {
+        margin-top: 30px;
+        padding: 25px;
+        background: #f8fafc;
+        border-radius: 15px;
+    }
+
+    .timeline {
+        position: relative;
+        padding-left: 25px;
+    }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 5px;
+            bottom: 5px;
+            width: 2px;
+            background: #cbd5e1;
+        }
+
+    .timeline-item {
+        position: relative;
+        margin-bottom: 25px;
+    }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+    .timeline-dot {
+        position: absolute;
+        left: -25px;
+        top: 5px;
+        width: 14px;
+        height: 14px;
+        background: #2563eb;
+        border: 3px solid #dbeafe;
+        border-radius: 50%;
+    }
+
+    .timeline-content {
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .timeline-date {
+        color: #2563eb;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .timeline-description {
+        color: #334155;
+        margin-bottom: 12px;
+        overflow-wrap: anywhere;
+    }
+</style>
+
+<div class="tracking-result-page">
+    <div class="container">
+
+        <div class="result-card">
+
+            <div class="result-header">
+                <div class="result-icon">📦</div>
+                <h2>Servis Takip Sonucu</h2>
+                <p class="mb-0">
+                    Servis talebinizin güncel bilgileri
+                </p>
+            </div>
+
+            <div class="result-body">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <div class="result-item">
+                            <div class="result-label">TAKİP NUMARASI</div>
+                            <div class="result-value">
+                                @service.TrackingNumber
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="result-item">
+                            <div class="result-label">CİHAZ</div>
+                            <div class="result-value">
+                                @service.DeviceName
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="result-item">
+                            <div class="result-label">TALEP TARİHİ</div>
+                            <div class="result-value">
+                                @service.CreatedDate.ToString("dd.MM.yyyy")
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="result-item">
+                            <div class="result-label">SERVİS DURUMU</div>
+                            <div class="result-value">
+                                @switch (service.Status)
+                                {
+                                    case TeknoServis.Domain.Enums.ServiceStatus.Pending:
+                                        <span class="badge bg-warning text-dark">Talep Alındı</span>
+                                        break;
+
+                                    case TeknoServis.Domain.Enums.ServiceStatus.UnderReview:
+                                        <span class="badge bg-info text-dark">İnceleniyor</span>
+                                        break;
+
+                                    case TeknoServis.Domain.Enums.ServiceStatus.InProgress:
+                                        <span class="badge bg-primary">Onarım Devam Ediyor</span>
+                                        break;
+
+                                    case TeknoServis.Domain.Enums.ServiceStatus.Completed:
+                                        <span class="badge bg-success">Onarım Tamamlandı</span>
+                                        break;
+
+                                    case TeknoServis.Domain.Enums.ServiceStatus.Delivered:
+                                        <span class="badge bg-success">Teslim Edildi</span>
+                                        break;
+
+                                    case TeknoServis.Domain.Enums.ServiceStatus.Cancelled:
+                                        <span class="badge bg-danger">İptal Edildi</span>
+                                        break;
+                                }
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                
+
+                <div class="history-section mt-4">
+                    <h4 class="fw-bold mb-4">📋 Servis İşlem Geçmişi</h4>
+
+                    @if (ViewBag.Transactions != null && ViewBag.Transactions.Count > 0)
+                    {
+                        <div class="timeline">
+
+                            @foreach (var transaction in ViewBag.Transactions)
+                            {
+                                <div class="timeline-item">
+
+                                    <div class="timeline-dot"></div>
+
+                                    <div class="timeline-content">
+
+                                        <div class="timeline-date">
+                                            @transaction.TransactionDate.ToString("dd.MM.yyyy HH:mm")
+                                        </div>
+
+                                        <p class="timeline-description">
+                                            @transaction.Description
+                                        </p>
+
+                                        @if (!string.IsNullOrEmpty(transaction.NewStatus))
+                                        {
+                                            <span class="badge bg-primary">
+                                                @transaction.NewStatus
+                                            </span>
+                                        }
+
+                                    </div>
+
+                                </div>
+                            }
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info mb-0">
+                            Bu servis talebi için henüz işlem kaydı bulunmuyor.
+                        </div>
+                    }
+                </div>
+
+
+
+                <div class="text-center mt-4">
+                    <a asp-controller="Home"
+                       asp-action="Index"
+                       class="btn btn-primary px-4 py-2">
+                        ← Ana Sayfaya Dön
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</div>

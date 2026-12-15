@@ -1,0 +1,230 @@
+﻿@model List<TeknoServis.Application.DTOs.ServiceRequestDto>
+
+@{
+    ViewData["Title"] = "Servis Talepleri";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Servis Talepleri</h2>
+            <p class="text-muted">Tüm servis kayıtlarını buradan yönetebilirsiniz.</p>
+        </div>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Yeni Servis Talebi
+        </a>
+    </div>
+
+    <!-- Arama ve Filtreleme -->
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body">
+            <div class="row g-3">
+
+                <div class="col-md-8">
+                    <label class="form-label">Müşteri veya cihaz ara</label>
+                    <input type="text"
+                           id="searchInput"
+                           class="form-control"
+                           placeholder="Müşteri adı veya cihaz adı yazın..." />
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label">Servis durumuna göre filtrele</label>
+                    <select id="statusFilter" class="form-select">
+                        <option value="">Tüm Durumlar</option>
+                        <option value="Pending">Beklemede</option>
+                        <option value="UnderReview">İnceleniyor</option>
+                        <option value="InProgress">İşlem Devam Ediyor</option>
+                        <option value="Completed">Tamamlandı</option>
+                        <option value="Delivered">Teslim Edildi</option>
+                        <option value="Cancelled">İptal Edildi</option>
+                    </select>
+                </div>
+
+                <div class="col-12">
+                    <button type="button" id="clearFilters"
+                            class="btn btn-outline-secondary btn-sm">
+                        Filtreleri Temizle
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Servis Tablosu -->
+    <div class="card border-0 shadow-sm">
+        <div class="card-body">
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle" id="requestsTable">
+
+                    <thead class="table-light">
+                        <tr>
+                            <th>Takip Numarası</th>
+                            <th>Müşteri</th>
+                            <th>Cihaz</th>
+                            <th>Arıza Açıklaması</th>
+                            <th>Kayıt Tarihi</th>
+                            <th>Toplam Ücret</th>
+                            <th>Durum</th>
+                            <th>İşlemler</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var request in Model)
+                        {
+                            var statusText = request.Status switch
+                            {
+                                "Pending" => "Beklemede",
+                                "UnderReview" => "İnceleniyor",
+                                "InProgress" => "İşlem Devam Ediyor",
+                                "Completed" => "Tamamlandı",
+                                "Delivered" => "Teslim Edildi",
+                                "Cancelled" => "İptal Edildi",
+                                _ => request.Status
+                            };
+
+                            var statusClass = request.Status switch
+                            {
+                                "Pending" => "bg-warning text-dark",
+                                "UnderReview" => "bg-info text-dark",
+                                "InProgress" => "bg-primary",
+                                "Completed" => "bg-success",
+                                "Delivered" => "bg-dark",
+                                "Cancelled" => "bg-danger",
+                                _ => "bg-secondary"
+                            };
+
+                            <tr data-status="@request.Status">
+                                <td class="tracking-number">
+                                    <strong>@request.TrackingNumber</strong>
+                                </td>
+
+                                <td class="customer-name">
+                                    @request.CustomerName
+                                </td>
+
+                                <td class="device-name">
+                                    @request.DeviceName
+                                </td>
+
+                                <td>@request.Description</td>
+
+                                <td>
+                                    @request.CreatedDate.ToString("dd.MM.yyyy")
+                                </td>
+
+                                <td>
+                                    @request.TotalPrice.ToString("N2") TL
+                                </td>
+
+                                <td>
+                                    <span class="badge @statusClass">
+                                        @statusText
+                                    </span>
+                                </td>
+
+                               
+                                <td>
+                                    <a asp-action="Details"
+                                       asp-route-id="@request.Id"
+                                       class="btn btn-info btn-sm text-white">
+                                        Detay
+                                    </a>
+
+                                    <a asp-action="Edit"
+                                       asp-route-id="@request.Id"
+                                       class="btn btn-warning btn-sm">
+                                        Düzenle
+                                    </a>
+
+                                    <form asp-action="Delete"
+                                          asp-route-id="@request.Id"
+                                          method="post"
+                                          style="display:inline;"
+                                          onsubmit="return confirm('Bu servis kaydını silmek istediğinize emin misiniz?');">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Sil
+                                        </button>
+                                    </form>
+                                </td>
+
+                            </tr>
+                        }
+
+                        <tr id="noResults" style="display:none;">
+                            <td colspan="8" class="text-center text-muted py-4">
+                                Aramanızla eşleşen servis talebi bulunamadı.
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("searchInput");
+        const statusFilter = document.getElementById("statusFilter");
+        const clearFilters = document.getElementById("clearFilters");
+
+        function filterRequests() {
+            const searchText = searchInput.value.toLocaleLowerCase("tr-TR").trim();
+            const selectedStatus = statusFilter.value;
+
+            const rows = document.querySelectorAll(
+                "#requestsTable tbody tr[data-status]"
+            );
+
+            let visibleCount = 0;
+
+            rows.forEach(row => {
+                const customer = row.querySelector(".customer-name").textContent.toLocaleLowerCase("tr-TR");
+                const device = row.querySelector(".device-name").textContent.toLocaleLowerCase("tr-TR");
+                const tracking = row.querySelector(".tracking-number").textContent.toLocaleLowerCase("tr-TR");
+                const status = row.dataset.status;
+
+                const matchesSearch =
+                    customer.includes(searchText) ||
+                    device.includes(searchText) ||
+                    tracking.includes(searchText);
+
+                const matchesStatus =
+                    selectedStatus === "" || status === selectedStatus;
+
+                const visible = matchesSearch && matchesStatus;
+
+                row.style.display = visible ? "" : "none";
+
+                if (visible) {
+                    visibleCount++;
+                }
+            });
+
+            document.getElementById("noResults").style.display =
+                visibleCount === 0 ? "" : "none";
+        }
+
+        searchInput.addEventListener("input", filterRequests);
+        statusFilter.addEventListener("change", filterRequests);
+
+        clearFilters.addEventListener("click", function () {
+            searchInput.value = "";
+            statusFilter.value = "";
+            filterRequests();
+        });
+    </script>
+}

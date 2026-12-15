@@ -1,0 +1,86 @@
+﻿@model List<TeknoServis.Domain.Entities.ServiceRequest>
+
+@{
+    ViewData["Title"] = "Servis Taleplerim";
+}
+
+
+
+
+
+<div class="container mt-4">
+    <h2 class="mb-4">Servis Taleplerim</h2>
+
+    @if (Model == null || !Model.Any())
+    {
+        <div class="alert alert-info">
+            Henüz oluşturulmuş bir servis talebiniz bulunmuyor.
+        </div>
+    }
+
+    
+    
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Takip Numarası</th>
+                        <th>Cihaz</th>
+                        <th>Durum</th>
+                        <th>Toplam Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.TrackingNumber</td>
+                            <td>
+                                @request.Device?.Brand
+                                @request.Device?.Model
+                            </td>
+                            @(request.Status switch
+                            {
+                                TeknoServis.Domain.Enums.ServiceStatus.Pending => "Beklemede",
+                                TeknoServis.Domain.Enums.ServiceStatus.UnderReview => "İnceleniyor",
+                                TeknoServis.Domain.Enums.ServiceStatus.InProgress => "İşlem Devam Ediyor",
+                                TeknoServis.Domain.Enums.ServiceStatus.Completed => "Tamamlandı",
+                                TeknoServis.Domain.Enums.ServiceStatus.Delivered => "Teslim Edildi",
+                                TeknoServis.Domain.Enums.ServiceStatus.Cancelled => "İptal Edildi",
+                                _ => "Bilinmiyor"
+                            })
+                            <td>@request.TotalPrice.ToString("N2") TL</td>
+                        </tr>
+
+                        
+                        <a asp-controller="CustomerPanel"
+                           asp-action="ServiceRequestDetails"
+                           asp-route-id="@request.Id"
+                           class="btn btn-outline-primary btn-sm">
+                            Detayları Gör
+                        </a>
+
+                    }
+
+
+
+                    
+                    
+
+                </tbody>
+            </table>
+        </div>
+    }
+
+    
+   
+
+
+    <a asp-controller="CustomerPanel"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Panele Dön
+    </a>
+</div>

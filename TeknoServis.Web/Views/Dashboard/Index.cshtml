@@ -1,0 +1,155 @@
+﻿@model TeknoServis.Application.DTOs.DashboardDto
+
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+}
+
+<div class="container-fluid mt-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Yönetim Paneli</h2>
+        <p class="text-muted">TeknoServis genel durum özeti</p>
+    </div>
+
+    <!-- İstatistik Kartları -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 border-top border-primary border-4 h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Toplam Müşteri</h6>
+                    <h2 class="fw-bold text-primary">@Model.TotalCustomers</h2>
+                    <span class="text-muted small">Kayıtlı müşteri</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 border-top border-info border-4 h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Toplam Cihaz</h6>
+                    <h2 class="fw-bold text-info">@Model.TotalDevices</h2>
+                    <span class="text-muted small">Kayıtlı cihaz</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 border-top border-warning border-4 h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Bekleyen Servisler</h6>
+                    <h2 class="fw-bold text-warning">@Model.PendingRequests</h2>
+                    <span class="text-muted small">İşlem bekleyen talepler</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 border-top border-primary border-4 h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Devam Eden İşlemler</h6>
+                    <h2 class="fw-bold text-primary">@Model.InProgressRequests</h2>
+                    <span class="text-muted small">İşlemde olan servisler</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow-sm border-0 border-top border-success border-4 h-100">
+                <div class="card-body p-4">
+                    <h6 class="text-muted">Tamamlanan Servisler</h6>
+                    <h2 class="fw-bold text-success">@Model.CompletedRequests</h2>
+                    <span class="text-muted small">Tamamlanmış servis talepleri</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Son Servis Talepleri -->
+    <div class="card shadow-sm border-0">
+
+        <div class="card-header bg-white py-3">
+            <h5 class="fw-bold mb-0">Son Servis Talepleri</h5>
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.RecentRequests.Any())
+            {
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-light">
+                            <tr>
+                                <th>Müşteri</th>
+                                <th>Cihaz</th>
+                                <th>Açıklama</th>
+                                <th>Tarih</th>
+                                <th>Durum</th>
+                                <th>Ücret</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var request in Model.RecentRequests)
+                            {
+                                var statusClass = request.Status switch
+                                {
+                                    "Pending" => "bg-warning text-dark",
+                                    "UnderReview" => "bg-info text-dark",
+                                    "InProgress" => "bg-primary",
+                                    "Completed" => "bg-success",
+                                    "Delivered" => "bg-dark",
+                                    "Cancelled" => "bg-danger",
+                                    _ => "bg-secondary"
+                                };
+
+                                var statusText = request.Status switch
+                                {
+                                    "Pending" => "Bekliyor",
+                                    "UnderReview" => "İnceleniyor",
+                                    "InProgress" => "Devam Ediyor",
+                                    "Completed" => "Tamamlandı",
+                                    "Delivered" => "Teslim Edildi",
+                                    "Cancelled" => "İptal Edildi",
+                                    _ => request.Status
+                                };
+
+                                <tr>
+                                    <td class="fw-semibold">@request.CustomerName</td>
+                                    <td>@request.DeviceName</td>
+                                    <td>@request.Description</td>
+                                    <td>@request.CreatedDate.ToString("dd.MM.yyyy")</td>
+
+                                    <td>
+                                        <span class="badge @statusClass">
+                                            @statusText
+                                        </span>
+                                    </td>
+
+                                    <td class="fw-semibold">
+                                        @request.TotalPrice.ToString("N2") TL
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+            }
+            else
+            {
+                <div class="text-center py-4">
+                    <p class="text-muted mb-0">
+                        Henüz servis talebi bulunmuyor.
+                    </p>
+                </div>
+            }
+
+        </div>
+    </div>
+
+</div>

@@ -1,0 +1,70 @@
+﻿@{
+    ViewData["Title"] = "Cihaz Ekle";
+}
+
+<div class="container mt-4">
+    <h2 class="fw-bold mb-4">Yeni Cihaz Ekle</h2>
+
+    <div class="card shadow-sm border-0 p-4">
+        <form asp-controller="CustomerPanel"
+              asp-action="AddDevice"
+              method="post">
+
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <label class="form-label">Cihaz Kategorisi</label>
+                <select name="category" class="form-select" required>
+                    <option value="">Kategori Seçiniz</option>
+                    <option value="Bilgisayar">Bilgisayar</option>
+                    <option value="Telefon">Telefon</option>
+                    <option value="Tablet">Tablet</option>
+                    <option value="Beyaz Eşya">Beyaz Eşya</option>
+                    <option value="Televizyon">Televizyon</option>
+                    <option value="Yazıcı">Yazıcı</option>
+                    <option value="Oyun Konsolu">Oyun Konsolu</option>
+                    <option value="Akıllı Saat">Akıllı Saat</option>
+                    <option value="Monitör">Monitör</option>
+                    <option value="Klima">Klima</option>
+                    <option value="Küçük Ev Aletleri">Küçük Ev Aletleri</option>
+                    <option value="Diğer">Diğer</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Marka</label>
+                <input name="brand" class="form-control"
+                       placeholder="Örn: HP" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Model</label>
+                <input name="model" class="form-control"
+                       placeholder="Örn: EliteBook 840 G7" required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Seri Numarası</label>
+                <input name="serialNumber" class="form-control"
+                       required />
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Arıza Açıklaması</label>
+                <textarea name="problemDescription"
+                          class="form-control"
+                          rows="4" required></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Cihazı Kaydet
+            </button>
+        </form>
+    </div>
+
+    <a asp-controller="CustomerPanel"
+       asp-action="Index"
+       class="btn btn-secondary mt-3">
+        Panele Dön
+    </a>
+</div>

@@ -1,0 +1,98 @@
+﻿@{
+    ViewData["Title"] = "Müşteri Paneli";
+}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+        <h2 class="fw-bold">Müşteri Paneli</h2>
+        <p class="text-muted">
+            TeknoServis müşteri hesabınıza hoş geldiniz.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold">Cihaz Ekle</h5>
+
+                <p class="text-muted">
+                    Yeni cihazınızı sisteme kaydedin.
+                </p>
+
+                <a asp-controller="CustomerPanel"
+                   asp-action="AddDevice"
+                   class="btn btn-success mt-auto">
+                    Yeni Cihaz Ekle
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold">Servis Taleplerim</h5>
+                <p class="text-muted">
+                    Oluşturduğunuz servis taleplerini görüntüleyin.
+                </p>
+
+                <a asp-controller="CustomerPanel"
+                   asp-action="ServiceRequests"
+                   class="btn btn-primary mt-auto">
+                    Taleplerimi Görüntüle
+                </a>
+            </div>
+        </div>
+
+        
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold">Yeni Servis Talebi</h5>
+
+                <p class="text-muted">
+                    Cihazınız için yeni bir teknik servis talebi oluşturun.
+                </p>
+
+                <a asp-controller="CustomerPanel"
+                   asp-action="CreateServiceRequest"
+                   class="btn btn-success mt-auto">
+                    Servis Talebi Oluştur
+                </a>
+            </div>
+        </div>
+
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold">Cihazlarım</h5>
+                <p class="text-muted">
+                    Servis sistemine kayıtlı cihazlarınızı görüntüleyin.
+                </p>
+
+                <a asp-controller="CustomerPanel"
+                   asp-action="Devices"
+                   class="btn btn-primary mt-auto">
+                    Cihazlarımı Görüntüle
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 p-4 h-100">
+                <h5 class="fw-bold">Hesap Bilgilerim</h5>
+                <p class="text-muted">
+                    Hesap ve iletişim bilgilerinizi görüntüleyin.
+                </p>
+
+                <a asp-controller="CustomerPanel"
+                   asp-action="AccountDetails"
+                   class="btn btn-primary mt-auto">
+                    Bilgilerimi Görüntüle
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

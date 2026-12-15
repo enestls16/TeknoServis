@@ -1,0 +1,66 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@model List<TeknoServis.Application.DTOs.DeviceDto>
+
+
+
+@{
+    ViewData["Title"] = "Cihaz Listesi";
+}
+
+<h2>Cihaz Listesi</h2>
+
+<a asp-controller="Device"
+   asp-action="Create"
+   class="btn btn-success mb-3">
+    + Yeni Cihaz Ekle
+</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Marka</th>
+            <th>Model</th>
+            <th>Seri Numarası</th>
+            <th>Arıza Açıklaması</th>
+            <th>Müşteri</th>
+            <th>İşlemler</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var device in Model)
+        {
+            <tr>
+                <td>@device.Brand</td>
+                <td>@device.Model</td>
+                <td>@device.SerialNumber</td>
+                <td>@device.ProblemDescription</td>
+                <td>@device.CustomerName</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@device.Id"
+                       class="btn btn-primary btn-sm">
+                        Düzenle
+                    </a>
+
+                    <form asp-action="Delete"
+                          asp-route-id="@device.Id"
+                          method="post"
+                          style="display:inline;">
+
+                        <button type="submit"
+                                class="btn btn-danger btn-sm"
+                                onclick="return confirm('Bu cihazı silmek istediğine emin misin?');">
+                            Sil
+                        </button>
+
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,115 @@
+﻿@model TeknoServis.Application.DTOs.ServiceRequestDetailsDto
+
+@{
+    ViewData["Title"] = "Servis Talebi Detayları";
+}
+
+<div class="container mt-4">
+
+    <h2 class="fw-bold mb-4">Servis Talebi Detayları</h2>
+
+    <div class="card shadow-sm border-0 p-4">
+
+        <h5 class="fw-bold mb-3">Talep Bilgileri</h5>
+
+        <p>
+            <strong>Takip Numarası:</strong>
+            @Model.TrackingNumber
+        </p>
+
+        <p>
+            <strong>Oluşturulma Tarihi:</strong>
+            @Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+        </p>
+
+        @{
+            var statusText = Model.Status switch
+            {
+                "Pending" => "Beklemede",
+                "UnderReview" => "İnceleniyor",
+                "InProgress" => "İşlem Devam Ediyor",
+                "Completed" => "Tamamlandı",
+                "Delivered" => "Teslim Edildi",
+                "Cancelled" => "İptal Edildi",
+                _ => "Bilinmiyor"
+            };
+        }
+
+        <p>
+            <strong>Toplam Ücret:</strong>
+            @Model.TotalPrice.ToString("N2") TL
+        </p>
+
+        <hr />
+
+        <h5 class="fw-bold mb-3">Cihaz Bilgileri</h5>
+
+        <p>
+            <strong>Marka:</strong>
+            @Model.DeviceName
+        </p>
+
+        <p>
+            <strong>Model:</strong>
+            @Model.DeviceName
+        </p>
+
+        <p>
+            <strong>Seri Numarası:</strong>
+            @Model.SerialNumber
+        </p>
+
+        <p>
+            <strong>Arıza Açıklaması:</strong>
+            @Model.Description
+        </p>
+
+    </div>
+
+    <a asp-controller="CustomerPanel"
+       asp-action="ServiceRequests"
+       class="btn btn-secondary mt-3">
+        Taleplerime Dön
+    </a>
+
+</div>
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h5>Servis İşlem Geçmişi</h5>
+    </div>
+
+    <div class="card-body">
+        @if (Model.Transactions != null && Model.Transactions.Any())
+        {
+            @foreach (var transaction in Model.Transactions)
+            {
+                <div class="border-bottom pb-3 mb-3">
+                    <h6>@transaction.Description</h6>
+
+                    <p class="mb-1">
+                        <strong>Tarih:</strong>
+                        @transaction.TransactionDate.ToString("dd.MM.yyyy HH:mm")
+                    </p>
+
+                    <p class="mb-1">
+                        <strong>Ücret:</strong>
+                        @transaction.Price.ToString("N2") TL
+                    </p>
+
+                    @if (!string.IsNullOrEmpty(transaction.NewStatus))
+                    {
+                        <p class="mb-0">
+                            <strong>Yeni Durum:</strong>
+                            @transaction.NewStatus
+                        </p>
+                    }
+                </div>
+            }
+        }
+        else
+        {
+            <p>Henüz servis işlem geçmişi bulunmuyor.</p>
+        }
+    </div>
+</div>

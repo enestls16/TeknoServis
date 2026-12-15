@@ -1,0 +1,123 @@
+﻿@model TeknoServis.Application.DTOs.CustomerDetailsDto
+
+@{
+    ViewData["Title"] = "Müşteri Detayları";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Müşteri Detayları</h2>
+
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            Müşteri Bilgileri
+        </div>
+
+        <div class="card-body">
+            <p><strong>Ad Soyad:</strong> @Model.FirstName @Model.LastName</p>
+            <p><strong>Telefon:</strong> @Model.PhoneNumber</p>
+            <p><strong>E-posta:</strong> @Model.Email</p>
+            <p><strong>Adres:</strong> @Model.Address</p>
+
+            <a asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Müşteriyi Düzenle
+            </a>
+        </div>
+    </div>
+
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-dark text-white">
+            Kayıtlı Cihazlar
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.Devices.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Marka</th>
+                                <th>Model</th>
+                                <th>Seri Numarası</th>
+                                <th>Problem</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var device in Model.Devices)
+                            {
+                                <tr>
+                                    <td>@device.Brand</td>
+                                    <td>@device.Model</td>
+                                    <td>@device.SerialNumber</td>
+                                    <td>@device.ProblemDescription</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p>Bu müşteriye kayıtlı cihaz bulunmuyor.</p>
+            }
+
+        </div>
+    </div>
+
+    
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-success text-white">
+            Servis Geçmişi
+        </div>
+
+        <div class="card-body">
+
+            @if (Model.ServiceRequests.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped">
+                        <thead>
+                            <tr>
+                                <th>Tarih</th>
+                                <th>Cihaz</th>
+                                <th>Açıklama</th>
+                                <th>Durum</th>
+                                <th>Ücret</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var request in Model.ServiceRequests)
+                            {
+                                <tr>
+                                    <td>@request.CreatedDate.ToString("dd.MM.yyyy")</td>
+                                    <td>@request.DeviceName</td>
+                                    <td>@request.Description</td>
+                                    <td>@request.Status</td>
+                                    <td>@request.TotalPrice.ToString("N2") TL</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p>Bu müşteriye ait servis talebi bulunmuyor.</p>
+            }
+
+        </div>
+    </div>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Müşteri Listesine Dön
+    </a>
+
+</div>
